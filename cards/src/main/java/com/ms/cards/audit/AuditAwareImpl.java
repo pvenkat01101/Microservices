@@ -1,9 +1,9 @@
 package com.ms.cards.audit;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.stereotype.Component;
-
-import java.util.Optional;
 
 @Component("auditAwareImpl")
 public class AuditAwareImpl implements AuditorAware<String> {
@@ -17,5 +17,5 @@ public class AuditAwareImpl implements AuditorAware<String> {
     public Optional<String> getCurrentAuditor() {
         return Optional.of("CARDS_MS");
     }
-	
+
 }

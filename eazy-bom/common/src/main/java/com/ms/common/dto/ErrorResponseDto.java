@@ -1,13 +1,15 @@
-package com.ms.cards.dto;
-
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import org.springframework.http.HttpStatus;
+package com.ms.common.dto;
 
 import java.time.LocalDateTime;
 
-@Data @AllArgsConstructor
+import org.springframework.http.HttpStatus;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+
+@Data  @Builder
 @Schema(
         name = "ErrorResponse",
         description = "Schema to hold error response information"
@@ -33,5 +35,15 @@ public class ErrorResponseDto {
             description = "Time representing when the error happened"
     )
     private LocalDateTime errorTime;
+
+	public ErrorResponseDto(String apiPath, HttpStatus errorCode, String errorMessage, LocalDateTime errorTime) {
+		super();
+		this.apiPath = apiPath;
+		this.errorCode = errorCode;
+		this.errorMessage = errorMessage;
+		this.errorTime = errorTime;
+	}
+    
+    
 
 }

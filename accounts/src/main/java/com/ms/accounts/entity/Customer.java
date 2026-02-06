@@ -1,13 +1,14 @@
 package com.ms.accounts.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
-@Getter @Setter @AllArgsConstructor @NoArgsConstructor
+@Getter
+@Setter
+@ToString
+@AllArgsConstructor
+@NoArgsConstructor
 public class Customer extends BaseEntity {
 
     @Id
@@ -16,8 +17,10 @@ public class Customer extends BaseEntity {
     private Long customerId;
 
     private String name;
+
     private String email;
-    @Column(name="mobile_number")
+
+    @Column(name = "mobile_number")
     private String mobileNumber;
 
 }

@@ -1,6 +1,5 @@
 package com.ms.accounts.service;
 
-
 import com.ms.accounts.dto.CustomerDto;
 
 public interface IAccountsService {
@@ -32,5 +31,11 @@ public interface IAccountsService {
      */
     boolean deleteAccount(String mobileNumber);
 
+    /**
+     *
+     * @param accountNumber - Long
+     * @return boolean indicating if the update of communication status is successful or not
+     */
+    boolean updateCommunicationStatus(Long accountNumber);
 
 }
